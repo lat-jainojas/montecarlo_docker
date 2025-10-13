@@ -1,0 +1,120 @@
+✅ Found ArduPilot at: /ardupilot
+🚁 SITL Test Runner - Multi-Instance Multi-Port Architecture
+   Vehicles: 5 (each in separate SITL instance)
+   Speedup: 5x
+   Architecture: Separate processes + Parallel arming
+   Ports: [14551, 14561, 14571, 14581, 14591]
+   Duration: 40s
+
+🚀 Starting 5 separate SITL instances...
+   ArduPilot path: /ardupilot
+✅ Found sim_vehicle.py at: /ardupilot/Tools/autotest/sim_vehicle.py
+
+🛩️  Launching Vehicle 1:
+   Output Port: 14551
+   System ID: 1
+   Instance: 0
+   Command: /usr/bin/python /ardupilot/Tools/autotest/sim_vehicle.py -v ArduPlane -I 0 --out udp:127.0.0.1:14551 --speedup=5 --sysid 1
+   ✅ Process started (PID: 7)
+
+🛩️  Launching Vehicle 2:
+   Output Port: 14561
+   System ID: 2
+   Instance: 1
+   Command: /usr/bin/python /ardupilot/Tools/autotest/sim_vehicle.py -v ArduPlane -I 1 --out udp:127.0.0.1:14561 --speedup=5 --sysid 2
+   ✅ Process started (PID: 325)
+
+🛩️  Launching Vehicle 3:
+   Output Port: 14571
+   System ID: 3
+   Instance: 2
+   Command: /usr/bin/python /ardupilot/Tools/autotest/sim_vehicle.py -v ArduPlane -I 2 --out udp:127.0.0.1:14571 --speedup=5 --sysid 3
+   ✅ Process started (PID: 572)
+
+🛩️  Launching Vehicle 4:
+   Output Port: 14581
+   System ID: 4
+   Instance: 3
+   Command: /usr/bin/python /ardupilot/Tools/autotest/sim_vehicle.py -v ArduPlane -I 3 --out udp:127.0.0.1:14581 --speedup=5 --sysid 4
+   ✅ Process started (PID: 825)
+
+🛩️  Launching Vehicle 5:
+   Output Port: 14591
+   System ID: 5
+   Instance: 4
+   Command: /usr/bin/python /ardupilot/Tools/autotest/sim_vehicle.py -v ArduPlane -I 4 --out udp:127.0.0.1:14591 --speedup=5 --sysid 5
+   ✅ Process started (PID: 1085)
+
+✅ All 5 SITL instances launched!
+
+❌ Vehicle 2 process died!
+   Exit code: 0
+   STDOUT: Setting top to                           : /ardupilot 
+Setting out to                           : /ardupilot/build 
+Autoconfiguration                        : enabled 
+Checking for program 'python'            : /usr/bin/python3 
+Checking for python version >= 3.8.0     : 3.10.12 
+Setting board to                         : sitl 
+Using toolchain                          : native 
+Checking for 'g++' (C++ compiler)        : /usr/lib/ccache/g++ 
+Checking for 'gcc' (C compiler)          : /usr/lib/ccache/gcc 
+Checking for c flags '-MMD'              : yes 
+Checking for cxx flags '-MMD'            : yes 
+CXX Compiler                             : g++ 11.4.0 
+Checking for need to link with librt     : not necessary 
+Checking for feenableexcept              : yes 
+Enabling -Werror                         : yes 
+Enabled OpenDroneID                      : no 
+Enabled firmware ID checking             : no 
+GPS Debug Logging                        : no 
+Enabled custom controller                : ye
+
+❌ Vehicle 3 process died!
+   Exit code: 0
+   STDOUT: Setting top to                           : /ardupilot 
+Setting out to                           : /ardupilot/build 
+Autoconfiguration                        : enabled 
+Checking for program 'python'            : /usr/bin/python3 
+Checking for python version >= 3.8.0     : 3.10.12 
+Setting board to                         : sitl 
+Using toolchain                          : native 
+Checking for 'g++' (C++ compiler)        : /usr/lib/ccache/g++ 
+Checking for 'gcc' (C compiler)          : /usr/lib/ccache/gcc 
+Checking for c flags '-MMD'              : yes 
+Checking for cxx flags '-MMD'            : yes 
+CXX Compiler                             : g++ 11.4.0 
+Checking for need to link with librt     : not necessary 
+Checking for feenableexcept              : yes 
+Enabling -Werror                         : yes 
+Enabled OpenDroneID                      : no 
+Enabled firmware ID checking             : no 
+GPS Debug Logging                        : no 
+Enabled custom controller                : ye
+
+📊 Process status: 3/5 still running
+
+⚠️ Some processes failed to start: [2, 3]
+   Continuing with remaining vehicles...
+
+⏳ Giving SITL instances time to initialize...
+   (sim_vehicle.py needs to start MAVProxy and SITL binary)
+  🔌 Listening on port 14551 for Vehicle 1
+  🔌 Listening on port 14561 for Vehicle 2
+  🔌 Listening on port 14571 for Vehicle 3
+  🔌 Listening on port 14581 for Vehicle 4
+  🔌 Listening on port 14591 for Vehicle 5
+  ✅ Vehicle 5 online (port 14591) after 0.0s
+  ✅ Vehicle 1 online (port 14551) after 0.1s
+  ⏳ Waiting... 2/5 vehicles online (10s elapsed, 110s remaining)
+  ⏳ Waiting... 2/5 vehicles online (20s elapsed, 100s remaining)
+  ⏳ Waiting... 2/5 vehicles online (30s elapsed, 90s remaining)
+  ⏳ Waiting... 2/5 vehicles online (40s elapsed, 80s remaining)
+  ⏳ Waiting... 2/5 vehicles online (50s elapsed, 70s remaining)
+  ⏳ Waiting... 2/5 vehicles online (60s elapsed, 60s remaining)
+  ⏳ Waiting... 2/5 vehicles online (70s elapsed, 50s remaining)
+  ⏳ Waiting... 2/5 vehicles online (80s elapsed, 40s remaining)
+  ⏳ Waiting... 2/5 vehicles online (90s elapsed, 30s remaining)
+  ⏳ Waiting... 2/5 vehicles online (100s elapsed, 20s remaining)
+  ⏳ Waiting... 2/5 vehicles online (110s elapsed, 10s remaining)
+⚠️ Only found 2/5 vehicles after 120s
+❌ Failed to start SITL

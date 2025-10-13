@@ -1,0 +1,238 @@
+✅ Found ArduPilot at: /ardupilot
+🚁 SITL Test Runner - Multi-Instance Multi-Port Architecture
+   Vehicles: 5 (each in separate SITL instance)
+   Speedup: 5x
+   Architecture: Separate processes + Parallel arming
+   Ports: [14551, 14561, 14571, 14581, 14591]
+   Duration: 40s
+
+🚀 Starting 5 separate SITL instances...
+   ArduPilot path: /ardupilot
+✅ Found sim_vehicle.py at: /ardupilot/Tools/autotest/sim_vehicle.py
+
+🛩️  Launching Vehicle 1:
+   Output Port: 14551
+   System ID: 1
+   Instance: 0
+   Command: /usr/bin/python /ardupilot/Tools/autotest/sim_vehicle.py -v ArduPlane -I 0 --out udp:127.0.0.1:14551 --speedup=5 --sysid 1
+   ✅ Process started (PID: 7)
+
+🛩️  Launching Vehicle 2:
+   Output Port: 14561
+   System ID: 2
+   Instance: 1
+   Command: /usr/bin/python /ardupilot/Tools/autotest/sim_vehicle.py -v ArduPlane -I 1 --out udp:127.0.0.1:14561 --speedup=5 --sysid 2
+   ✅ Process started (PID: 308)
+
+🛩️  Launching Vehicle 3:
+   Output Port: 14571
+   System ID: 3
+   Instance: 2
+   Command: /usr/bin/python /ardupilot/Tools/autotest/sim_vehicle.py -v ArduPlane -I 2 --out udp:127.0.0.1:14571 --speedup=5 --sysid 3
+   ✅ Process started (PID: 591)
+
+🛩️  Launching Vehicle 4:
+   Output Port: 14581
+   System ID: 4
+   Instance: 3
+   Command: /usr/bin/python /ardupilot/Tools/autotest/sim_vehicle.py -v ArduPlane -I 3 --out udp:127.0.0.1:14581 --speedup=5 --sysid 4
+   ✅ Process started (PID: 857)
+
+🛩️  Launching Vehicle 5:
+   Output Port: 14591
+   System ID: 5
+   Instance: 4
+   Command: /usr/bin/python /ardupilot/Tools/autotest/sim_vehicle.py -v ArduPlane -I 4 --out udp:127.0.0.1:14591 --speedup=5 --sysid 5
+   ✅ Process started (PID: 1099)
+
+✅ All 5 SITL instances launched!
+
+📊 Process status: 5/5 still running
+
+⏳ Giving SITL instances time to initialize...
+   (sim_vehicle.py needs to start MAVProxy and SITL binary)
+  🔌 Listening on port 14551 for Vehicle 1
+  🔌 Listening on port 14561 for Vehicle 2
+  🔌 Listening on port 14571 for Vehicle 3
+  🔌 Listening on port 14581 for Vehicle 4
+  🔌 Listening on port 14591 for Vehicle 5
+  ✅ Vehicle 1 online (port 14551) after 0.0s
+  ✅ Vehicle 2 online (port 14561) after 0.1s
+  ✅ Vehicle 3 online (port 14571) after 0.1s
+  ⏳ Waiting... 3/5 vehicles online (10s elapsed, 110s remaining)
+  ⏳ Waiting... 3/5 vehicles online (20s elapsed, 100s remaining)
+  ⏳ Waiting... 3/5 vehicles online (30s elapsed, 90s remaining)
+  ⏳ Waiting... 3/5 vehicles online (40s elapsed, 80s remaining)
+  ⏳ Waiting... 3/5 vehicles online (50s elapsed, 70s remaining)
+  ⏳ Waiting... 3/5 vehicles online (60s elapsed, 60s remaining)
+  ⏳ Waiting... 3/5 vehicles online (70s elapsed, 50s remaining)
+  ⏳ Waiting... 3/5 vehicles online (80s elapsed, 40s remaining)
+  ⏳ Waiting... 3/5 vehicles online (90s elapsed, 30s remaining)
+  ⏳ Waiting... 3/5 vehicles online (100s elapsed, 20s remaining)
+  ⏳ Waiting... 3/5 vehicles online (110s elapsed, 10s remaining)
+⚠️ Only found 3/5 vehicles after 120s
+
+🎯 Initializing mission components with MULTI-PORT architecture...
+🎮 Commander initialized for 5 vehicles
+   Ports: {1: 14551, 2: 14561, 3: 14571, 4: 14581, 5: 14591}
+
+🔌 Connecting to vehicles...
+  ✅ Vehicle 1 connected on port 14551
+  ✅ Vehicle 2 connected on port 14561
+  ✅ Vehicle 3 connected on port 14571
+  ✅ Vehicle 4 connected on port 14581
+  ✅ Vehicle 5 connected on port 14591
+✅ All vehicles connected on separate ports
+📊 Logger initialized for 5 vehicles
+   Output: flight_logs/run_20251011_090131
+   Ports: {1: 14551, 2: 14561, 3: 14571, 4: 14581, 5: 14591}
+
+🔌 Logger connecting to vehicles...
+📊 Requesting message intervals:
+   HEARTBEAT (ID 0): 10 Hz
+   SYSTEM_TIME (ID 2): 50 Hz
+   ATTITUDE (ID 30): 100 Hz
+   GLOBAL_POSITION_INT (ID 33): 50 Hz
+   VFR_HUD (ID 74): 50 Hz
+  ✅ Vehicle 1 logger connected on port 14551
+  ✅ Vehicle 2 logger connected on port 14561
+  ✅ Vehicle 3 logger connected on port 14571
+  ✅ Vehicle 4 logger connected on port 14581
+  ✅ Vehicle 5 logger connected on port 14591
+✅ All loggers connected with ultra-high-rate intervals
+   ATTITUDE @ 100 Hz, Position/Speed @ 50 Hz, each on dedicated port!
+
+📊 Starting flight data logging (data-driven, max 100 Hz)...
+   Logs when ANY key field changes (roll/pitch/yaw/position/mode)
+   ATTITUDE @ 100 Hz, Position/Speed @ 50 Hz on SEPARATE ports!
+📝 Started logging Vehicle 1 → flight_logs/run_20251011_090131/vehicle_1_log.csv
+📝 Started logging Vehicle 2 → flight_logs/run_20251011_090131/vehicle_2_log.csv
+📝 Started logging Vehicle 3 → flight_logs/run_20251011_090131/vehicle_3_log.csv
+
+🎯 Starting PARALLEL Mission for 5 vehicles
+   Phase 1: Set TAKEOFF mode for all
+   Phase 2: ARM ALL SIMULTANEOUSLY (parallel)
+
+============================================================
+PHASE 1: Setting TAKEOFF mode
+============================================================
+📤 Setting TAKEOFF mode for Vehicle 1...
+  ⚠️ Vehicle 1: TAKEOFF retry 1/3
+📊 Messages: 9131 | Vehicles: 3/5 | Total logs: 955 | Last msg: 0.0s ago
+  ⚠️ Vehicle 1: TAKEOFF retry 2/3
+  ⚠️ Vehicle 1: TAKEOFF retry 3/3
+  ❌ Vehicle 1: TAKEOFF mode failed
+📤 Setting TAKEOFF mode for Vehicle 2...
+📊 Messages: 17949 | Vehicles: 3/5 | Total logs: 1843 | Last msg: 0.0s ago
+  ⚠️ Vehicle 2: TAKEOFF retry 1/3
+  ⚠️ Vehicle 2: TAKEOFF retry 2/3
+  ⚠️ Vehicle 2: TAKEOFF retry 3/3
+  ❌ Vehicle 2: TAKEOFF mode failed
+📊 Messages: 26893 | Vehicles: 3/5 | Total logs: 2734 | Last msg: 0.0s ago
+📤 Setting TAKEOFF mode for Vehicle 3...
+  ⚠️ Vehicle 3: TAKEOFF retry 1/3
+  ⚠️ Vehicle 3: TAKEOFF retry 2/3
+📊 Messages: 36030 | Vehicles: 3/5 | Total logs: 3616 | Last msg: 0.0s ago
+  ⚠️ Vehicle 3: TAKEOFF retry 3/3
+  ❌ Vehicle 3: TAKEOFF mode failed
+📤 Setting TAKEOFF mode for Vehicle 4...
+  ⚠️ Vehicle 4: TAKEOFF retry 1/3
+📊 Messages: 45176 | Vehicles: 3/5 | Total logs: 4488 | Last msg: 0.0s ago
+  ⚠️ Vehicle 4: TAKEOFF retry 2/3
+  ⚠️ Vehicle 4: TAKEOFF retry 3/3
+  ❌ Vehicle 4: TAKEOFF mode failed
+📤 Setting TAKEOFF mode for Vehicle 5...
+📊 Messages: 54290 | Vehicles: 3/5 | Total logs: 5369 | Last msg: 0.0s ago
+  ⚠️ Vehicle 5: TAKEOFF retry 1/3
+  ⚠️ Vehicle 5: TAKEOFF retry 2/3
+  ⚠️ Vehicle 5: TAKEOFF retry 3/3
+  ❌ Vehicle 5: TAKEOFF mode failed
+
+✅ TAKEOFF mode: 0/5 vehicles
+
+============================================================
+PHASE 2: ARM ALL VEHICLES SIMULTANEOUSLY! 🚀
+============================================================
+
+🚀 Launching 5 arming threads...
+🔧 Arming Vehicle 1...
+🔧 Arming Vehicle 2...
+🔧 Arming Vehicle 3...
+🔧 Arming Vehicle 4...
+🔧 Arming Vehicle 5...
+⏳ Waiting for all vehicles to arm...
+📊 Messages: 63169 | Vehicles: 3/5 | Total logs: 6228 | Last msg: 0.0s ago
+  ⚠️ Vehicle 1: ARM retry 1/3
+  ⚠️ Vehicle 2: ARM retry 1/3
+  ⚠️ Vehicle 3: ARM retry 1/3
+  ⚠️ Vehicle 4: ARM retry 1/3
+  ⚠️ Vehicle 5: ARM retry 1/3
+  ⚠️ Vehicle 1: ARM retry 2/3
+  ⚠️ Vehicle 2: ARM retry 2/3
+  ⚠️ Vehicle 5: ARM retry 2/3
+  ⚠️ Vehicle 3: ARM retry 2/3
+  ⚠️ Vehicle 4: ARM retry 2/3
+📊 Messages: 70633 | Vehicles: 3/5 | Total logs: 6968 | Last msg: 0.0s ago
+  ⚠️ Vehicle 1: ARM retry 3/3
+  ❌ Vehicle 1: ARM failed
+  ⚠️ Vehicle 5: ARM retry 3/3
+  ❌ Vehicle 5: ARM failed
+  ⚠️ Vehicle 2: ARM retry 3/3
+  ❌ Vehicle 2: ARM failed
+  ⚠️ Vehicle 3: ARM retry 3/3
+  ❌ Vehicle 3: ARM failed
+  ⚠️ Vehicle 4: ARM retry 3/3
+  ❌ Vehicle 4: ARM failed
+
+✅ Mission complete: 0/5 vehicles armed SIMULTANEOUSLY!
+   All vehicles should start flying at the SAME time! ⚡
+
+
+============================================================
+PHASE 3: Flight Phase - 40s
+============================================================
+✈️ 0/5 vehicles flying SIMULTANEOUSLY!
+   📊 Logger capturing all data on dedicated ports...
+
+  ⏱️  Flight time: 0.0s / 40s (remaining: 40.0s)
+📊 Messages: 79979 | Vehicles: 3/5 | Total logs: 7889 | Last msg: 0.0s ago
+  ⏱️  Flight time: 5.0s / 40s (remaining: 35.0s)
+📊 Messages: 89089 | Vehicles: 3/5 | Total logs: 8791 | Last msg: 0.0s ago
+  ⏱️  Flight time: 10.0s / 40s (remaining: 30.0s)
+📊 Messages: 98195 | Vehicles: 3/5 | Total logs: 9693 | Last msg: 0.0s ago
+  ⏱️  Flight time: 15.0s / 40s (remaining: 25.0s)
+📊 Messages: 107288 | Vehicles: 3/5 | Total logs: 10594 | Last msg: 0.0s ago
+  ⏱️  Flight time: 20.0s / 40s (remaining: 20.0s)
+📊 Messages: 116405 | Vehicles: 3/5 | Total logs: 11497 | Last msg: 0.0s ago
+  ⏱️  Flight time: 25.0s / 40s (remaining: 15.0s)
+📊 Messages: 125516 | Vehicles: 3/5 | Total logs: 12400 | Last msg: 0.0s ago
+  ⏱️  Flight time: 30.0s / 40s (remaining: 10.0s)
+📊 Messages: 134623 | Vehicles: 3/5 | Total logs: 13301 | Last msg: 0.0s ago
+  ⏱️  Flight time: 35.0s / 40s (remaining: 5.0s)
+📊 Messages: 143739 | Vehicles: 3/5 | Total logs: 14204 | Last msg: 0.0s ago
+
+🎉 Mission complete! 0/5 vehicles completed 40s flight
+   All vehicles armed and flew SIMULTANEOUSLY with dedicated connections!
+
+🧹 Cleaning up...
+
+📊 Finalizing logs...
+✅ Vehicle 1: 4782 entries → flight_logs/run_20251011_090131/vehicle_1_log.csv
+✅ Vehicle 2: 4795 entries → flight_logs/run_20251011_090131/vehicle_2_log.csv
+✅ Vehicle 3: 4792 entries → flight_logs/run_20251011_090131/vehicle_3_log.csv
+✅ Logging stopped - all files saved
+
+🛑 Stopping all SITL instances...
+   Stopping Vehicle 1 (PID 7)...
+   ✅ Vehicle 1 stopped
+   Stopping Vehicle 2 (PID 308)...
+   ✅ Vehicle 2 stopped
+   Stopping Vehicle 3 (PID 591)...
+   ✅ Vehicle 3 stopped
+   Stopping Vehicle 4 (PID 857)...
+   ✅ Vehicle 4 stopped
+   Stopping Vehicle 5 (PID 1099)...
+   ✅ Vehicle 5 stopped
+✅ All SITL instances stopped
+
+✅ Test complete!

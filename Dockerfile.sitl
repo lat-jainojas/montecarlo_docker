@@ -1,0 +1,21 @@
+# ArduPilot SITL Runtime Docker Image
+# Extends the base ArduPilot builder with runtime dependencies for SITL
+
+FROM ardupilot:latest
+
+USER root
+
+# Install runtime dependencies needed for SITL
+RUN apt-get update && apt-get install --no-install-recommends -y \
+    iproute2 \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+USER ardupilot
+
+# Set working directory
+WORKDIR /ardupilot
+
+# Default command
+CMD ["bash"]
+
